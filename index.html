@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сотрудники</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+  <!-- Начало интерфейса -->
+  <div class="min-h-screen bg-gradient-to-r from-slate-300 to-slate-500 flex items-start justify-center py-12 px-4">
+    <div class="w-full max-w-2xl">
+      <h1 class="text-2xl font-semibold mb-6">Сотрудники</h1>
+
+      <div class="bg-white shadow rounded p-4 mb-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="text-sm text-gray-600">Список сотрудников</div>
+          <!-- Кнопка добавления сотрудников -->
+          <button id="openModalBtn" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Добавить
+            сотрудника</button>
+        </div>
+        <!-- Начало списка сотрудников -->
+        <ul id="membersList" class="space-y-2">
+          <li class="p-3 border rounded flex justify-between items-center">
+            <div>
+              <div class="font-medium">Антон Безухов</div>
+              <div class="text-xs text-gray-500">Инженер — Acme Co.</div>
+            </div>
+            <div class="text-sm text-gray-400">3 г.</div>
+          </li>
+          <li class="p-3 border rounded flex justify-between items-center">
+            <div>
+              <div class="font-medium">Дони Сангинов</div>
+              <div class="text-xs text-gray-500">Дизайнер — Pixel Ltd.</div>
+            </div>
+            <div class="text-sm text-gray-400">1 г.</div>
+          </li>
+          <li class="p-3 border rounded flex justify-between items-center">
+            <div>
+              <div class="font-medium">Фарзом Хамдамов</div>
+              <div class="text-xs text-gray-500">Менеджер продукта — Nova Inc.</div>
+            </div>
+            <div class="text-sm text-gray-400">5 лет</div>
+          </li>
+        </ul>
+        <!-- Конец списка сотрудников -->
+      </div>
+
+      <!-- Modal -->
+      <div id="memberModal" class="fixed inset-0 z-40 hidden items-center justify-center">
+        <div id="modalOverlay" class="absolute inset-0 bg-black opacity-30"></div>
+        <div
+          class="absolute top-1/2 left-1/2 -translate-1/2 bg-white rounded-lg shadow-lg w-full max-w-3xl m-auto p-6 z-50">
+          <h2 class="text-xl font-semibold mb-4">Форма сотрудника</h2>
+
+          <form id="memberForm" class="grid grid-cols-2 gap-4">
+            <input id="firstName" name="firstName" placeholder="Имя" class="border rounded px-3 py-2 w-full" />
+            <input id="lastName" name="lastName" placeholder="Фамилия" class="border rounded px-3 py-2 w-full" />
+
+            <input id="email" name="email" type="email" placeholder="Эл. почта"
+              class="border rounded px-3 py-2 w-full" />
+            <input id="dob" name="dob" type="date" placeholder="Дата рождения"
+              class="border rounded px-3 py-2 w-full" />
+
+            <div class="col-span-2 flex items-center gap-4 text-sm">
+              <span class="text-gray-700">Пол</span>
+              <label class="inline-flex items-center"><input type="radio" name="gender" value="Male"
+                  class="mr-2">Мужской</label>
+              <label class="inline-flex items-center"><input type="radio" name="gender" value="Female"
+                  class="mr-2">Женский</label>
+              <label class="inline-flex items-center"><input type="radio" name="gender" value="Others"
+                  class="mr-2">Другой</label>
+            </div>
+
+            <select id="education" name="education" class="border rounded px-3 py-2 w-full">
+              <option value="">Образование</option>
+              <option>Бакалавр</option>
+              <option>Магистр</option>
+              <option>Доктор</option>
+            </select>
+            <input id="company" name="company" placeholder="Компания" class="border rounded px-3 py-2 w-full" />
+
+            <input id="experience" name="experience" placeholder="Опыт (лет)" class="border rounded px-3 py-2 w-full" />
+            <input id="package" name="package" placeholder="Оклад" class="border rounded px-3 py-2 w-full" />
+
+            <div class="col-span-2 flex justify-end gap-3 mt-3">
+              <button type="button" id="cancelBtn" class="px-4 py-2 rounded border">Отмена</button>
+              <button type="submit" id="saveBtn" class="px-4 py-2 rounded bg-blue-600 text-white">Сохранить</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Конец интерфейса -->
+  <!-- Скрипты -->
+  <script src="js/modal-logic.js"></script>
+  <script src="js/form-logic.js"></script>
+</body>
+
+</html>
